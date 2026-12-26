@@ -46,6 +46,9 @@ function settings(){
   }
   p.paints=p.paints.map((col,i)=>normalizedPaint(colours,col,data.paints?.[i]))
   p.designs=lineup.map((_,i)=>designFor(data.designs?.[i]))
+  // Default the game to automatic transmission even when an older save
+  // remembered manual paddles. The F40 also enforces automatic in applyPrefs.
+  p.gearbox=0
   return p
 }
 function fatal(e){
