@@ -109,8 +109,12 @@ function powertrain(s,cfg,dt){
   const hp=s.car.power
   const power=hp*745.7*.893/s.car.weight
   const coupledSpeed=cfg.gears[max(0,s.gear-1)]/3.6
+  // The F40's rear-drive tyre model otherwise under-delivers launch torque
+  // compared with the other cars despite its 478 hp rating. Calibrate only
+  // this car's delivered wheel force; retain the shared grip and drag limits.
+  const f40DriveCalibration=s.carId===3?1.32:1
   const demand=back?-s.driveLoad*5.31*smooth(11.9,10.43,speed):
-    s.driveLoad*power*torque/coupledSpeed*(1-.83*shiftCut)*smooth(s.car.speed+2,s.car.speed-5,s.kmh)
+    s.driveLoad*power*torque/coupledSpeed*f40DriveCalibration*(1-.83*shiftCut)*smooth(s.car.speed+2,s.car.speed-5,s.kmh)
   const drag=power/(s.car.speed/3.6)**3*speed*speed*.89+s.ride.wingDragN/s.car.weight
   const rolling=.129+.005*speed+s.ride.drag
   // A loaded steel rail or rubbed sidewall consumes power while contact
