@@ -33,7 +33,16 @@ export function setRatio(s,snap){
   const gears=cfg.gears
   const speed=s.kmh
   let next=s.vel<-.08||s.reverseHold>.39?-1:clamp(s.gear,1,gears.length)
-  if(!snap&&s.manual&&!s.autopilot&&next>0){
+  // Keep the F40 on an explicit speed-based automatic path. This is separate
+  // from the user gearbox preference and cannot be blocked by a stale paddle
+  // state or a previous shift timer.
+  if(s.carId===3&&next>0){
+    s.manual=false
+    s.request=0
+    const point=.819+.15*s.throttle
+    while(next<gears.length&&speed>gears[next-1]*point)next++
+    while(next>1&&speed<gears[next-2]*(.585+.172*s.throttle))next--
+  }else if(!snap&&s.manual&&!s.autopilot&&next>0){
     // The automatic clutch selects first again at a complete stop.
     // Buffer a single paddle pull through the previous torque cut. Check
     // the speed at engagement, as a locked wheel may already have recovered.
@@ -53,7 +62,7 @@ export function setRatio(s,snap){
     while(next>0&&next<gears.length&&speed>gears[next-1]*point)next++
     while(next>1&&speed<gears[next-2]*(.585+.172*s.throttle))next--
   }
-  if(next!==s.gear&&(snap||next===-1||s.gear===-1||s.shift<=0)){
+  if(next!==s.gear&&(snap||next===-1||s.gear===-1||s.shift<=0||s.carId===3)){
     if(!snap&&speed>12&&next>0){
       const length=next>s.gear?[.151,.092,.243,.126,.112][s.carId]??.126:.126
       s.shiftFrom=s.gear
