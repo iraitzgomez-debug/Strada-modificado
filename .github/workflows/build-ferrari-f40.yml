@@ -29,10 +29,10 @@ jobs:
           ref: feature/ferrari-f40
           fetch-depth: 0
 
-      - name: Install Blender
+      - name: Install Blender and shader validator
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender python3-pip
+          sudo apt-get install -y blender python3-pip glslang-tools
 
       - name: Install NumPy for Blender's Python runtime
         run: |
