@@ -3300,25 +3300,31 @@ def f40Coachwork():
 
 
 def f40Wheels():
-    """Four original wheel assemblies sized for the F40's staggered tyres."""
-    for side in (-1,1):
-        for axle,y in (('front',1.205),('rear',-1.245)):
-            rear=axle=='rear'
-            radius=.342
-            x=side*(.805 if rear else .797)
-            z=radius+.045
-            lathe('F40 · Rubber tyre',(x,y,z),'x',
-                  [(-.12,radius*.79),(-.105,radius*.96),(-.07,radius),( .07,radius),(.105,radius*.96),(.12,radius*.79)],TIRE,40)
-            lathe('F40 · Alloy rim',(x,y,z),'x',
-                  [(-.085,radius*.66),(-.075,radius*.78),(-.047,radius*.79),(.047,radius*.79),(.075,radius*.78),(.085,radius*.66)],ALLOY,36)
-            lathe('F40 · Brake disc',(x,y,z),'x',[(-.045,radius*.57),(.045,radius*.57)],SILVER,32)
-            lathe('F40 · Hub',(x,y,z),'x',[(-.092,.075),(-.07,.086),(.07,.086),(.092,.065)],PIANO,24)
-            for k in range(5):
-                a=tau*k/5
-                yy=y+radius*.37*cos(a); zz=z+radius*.37*sin(a)
-                block('F40 · Wheel spoke',(x,yy,zz),(.018,.19,.027),ALLOY,.006,angles=(a,0,0))
-            # The brake hardware is visible behind the spokes.
-            block('F40 · Brake caliper',(x+side*.035,y+.16,z+.015),(.055,.105,.115),RED,.014)
+    """One centred wheel master; Motor instantiates it at all four hubs."""
+    o=(0,0,0)
+    width=.145
+    radius=.342
+    lathe('F40 · Rubber tyre',o,'x',
+          [(-width,radius*.79),(-width*.94,radius*.96),(-width*.65,radius),
+           (width*.65,radius),(width*.94,radius*.96),(width,radius*.79)],TIRE,48)
+    lathe('F40 · Inner barrel',o,'x',
+          [(-width*.72,radius*.72),(-width*.7,radius*.78),
+           (width*.7,radius*.78),(width*.72,radius*.68)],ALLOY,40)
+    lathe('F40 · Machined rim',o,'x',
+          [(-width*.72,radius*.68),(-width*.88,radius*.72),
+           (-width*.91,radius*.75),(-width*.88,radius*.79),
+           (width*.88,radius*.79),(width*.91,radius*.75),
+           (width*.88,radius*.72),(width*.72,radius*.68)],SILVER,40)
+    lathe('F40 · Brake disc',o,'x',
+          [(-width*.37,radius*.57),(width*.37,radius*.57)],STEEL,36)
+    lathe('F40 · Hub',o,'x',
+          [(-width*.76,.073),(-width*.65,.086),(width*.65,.086),(width*.76,.066)],PIANO,28)
+    for k in range(5):
+        a=tau*k/5
+        yy=radius*.37*cos(a)
+        zz=radius*.37*sin(a)
+        block('F40 · Five-spoke alloy',(0,yy,zz),(.018,radius*.59,.028),ALLOY,.006,angles=(a,0,0))
+    block('F40 · Brake caliper',(.018,radius*.46,.035),(.052,.105,.12),RED,.014)
 
 
 def build(i,low):
