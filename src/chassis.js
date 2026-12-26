@@ -19,7 +19,10 @@ export const setup=[
     corner:12.4,aero:.000196,delivery:.068,spring:1.115,brakes:.615,lock:.441,boost:.969},
   {wb:2.49,radius:.334,front:.484,height:.528,inertia:1.47,drive:0,
     nose:2.215,tail:2.208,redline:7440,gears:[82,133,191,243,292],
-    corner:10.1,aero:.000089,delivery:.235,spring:.873,brakes:.646,lock:.524,boost:.941}
+    corner:10.1,aero:.000089,delivery:.235,spring:.873,brakes:.646,lock:.524,boost:.941},
+  {wb:2.45,radius:.342,front:.304,height:.43,inertia:1.51,drive:0,
+    nose:2.205,tail:2.205,redline:7500,gears:[67,108,151,203,263],
+    corner:10.7,aero:.00012,delivery:.19,spring:.94,brakes:.63,lock:.49,boost:.98}
 ]
 
 export function setRatio(s,snap){
