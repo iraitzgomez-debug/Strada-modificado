@@ -1,4 +1,5 @@
 name: Build Ferrari F40 assets
+# Pages source was manually enabled in repository settings.
 
 on:
   push:
