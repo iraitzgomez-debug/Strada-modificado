@@ -95,6 +95,9 @@ export class Strada {
     if(this.prefs.car)await this.select(this.prefs.car)
     else this.applyDesign()
     this.applyPrefs()
+    // A previously saved paint can override the F40 factory tint when the
+    // selected car is already 3 and select() returns early. Force Rosso here.
+    if(this.state.carId===3){this.prefs.paints[3]=1;this.setPaint()}
     this.state.reset()
     this.journey.begin(this.state)
     report(.55,'Preparing the light')
