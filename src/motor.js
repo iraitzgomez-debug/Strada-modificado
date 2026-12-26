@@ -15,6 +15,7 @@ export const lineup = [
   {name:'Corsa 6S', year:'2025', type:'Twin-turbo flat six', power:518, weight:1510, speed:305, grip:1.08, edge:.994, tint:0},
   {name:'Falco R', year:'2026', type:'Naturally aspirated V10', power:702, weight:1430, speed:335, grip:1.16, edge:1.04, tint:1},
   {name:'Strale 82', year:'1982', type:'Turbocharged V6', power:362, weight:1150, speed:278, grip:.98, edge:.955, tint:3},
+  {name:'Ferrari F40', year:'1987', type:'Twin-turbo V8', power:478, weight:1100, speed:324, grip:1.04, edge:.98, tint:1},
 ]
 export const colours=[
   ['Titanium','#626a76'],['Vermilion','#ab1e0a'],['Giallo','#f2a218'],['Alpine','#0e5148'],
@@ -25,7 +26,8 @@ export function paint(p){
   return new T.Color(rgb).convertLinearToSRGB()
 }
 export async function vehicleData(id,lite=false){
-  const res=await binary('./models/'+id+(lite?'-lite':'')+'.car')
+  const assetId=id===3?6:id
+  const res=await binary('./models/'+assetId+(lite?'-lite':'')+'.car')
   if(!res.ok) throw Error('Vehicle '+id+' unavailable')
   const buf=await res.arrayBuffer()
   if(new Uint32Array(buf,0,1)[0]!==0x31525453) throw Error('Invalid vehicle data')
@@ -52,8 +54,9 @@ export async function vehicleData(id,lite=false){
     return g
   }
   const variant=id
-  const label=localVehicles[id-3]??lineup[id]?.name
-  return prepareCalipers({id:id%3,variant,label,lite,offset,radius,frontRadius,rear,front,tail,body:group(),wheel:group()})
+  const physicsId=id===6?3:id%3
+  const label=id===6?lineup[3].name:(localVehicles[id-3]??lineup[id]?.name)
+  return prepareCalipers({id:physicsId,variant,label,lite,offset,radius,frontRadius,rear,front,tail,body:group(),wheel:group()})
 }
 const vertexShader=/*glsl*/`
 varying vec3 vLocal,vWorld,vNormal,vFace;
