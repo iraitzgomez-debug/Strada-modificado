@@ -3088,7 +3088,14 @@ def packet(group):
         if not len(m.loop_triangles):continue
         pos=np.empty(len(m.vertices)*3,np.float32);m.vertices.foreach_get('co',pos)
         vi=np.empty(len(m.loops),np.int32);m.loops.foreach_get('vertex_index',vi)
-        nos=np.empty(len(m.loops)*3,np.float32);m.corner_normals.foreach_get('vector',nos)
+        nos=np.empty(len(m.loops)*3,np.float32)
+        # Blender 4.x exposes loop normals separately from the newer
+        # corner_normals collection. Calculate split normals before reading.
+        if hasattr(m,'calc_normals_split'):m.calc_normals_split()
+        if len(m.corner_normals)==len(m.loops):
+            m.corner_normals.foreach_get('vector',nos)
+        else:
+            m.loops.foreach_get('normal',nos)
         indices=np.empty(len(m.loop_triangles)*3,np.int32);m.loop_triangles.foreach_get('loops',indices)
         vertex=np.concatenate([pos.reshape(-1,3)[vi],nos.reshape(-1,3),np.full((len(vi),1),mats.index(ob.data.materials[0]),np.float32)],axis=1)
         av.append(vertex);ai.append(indices+offset);offset+=len(vi)
