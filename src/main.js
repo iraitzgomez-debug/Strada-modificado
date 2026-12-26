@@ -195,6 +195,9 @@ export class Strada {
   }
   async select(id){
     if(id===this.state.carId||(this.state.competing||this.state.racing)&&this.state.started)return
+    // The F40 should default to its iconic red finish rather than inherit a
+    // previously saved blue paint from another car selection.
+    if(id===3)this.prefs.paints[id]=lineup[id].tint
     await this.game.changeCar(id,this.prefs.paints[id])
     this.state.select(id)
     this.prefs.car=id
