@@ -1,6 +1,6 @@
 # Ferrari F40 integration plan
 
-Status: procedural model authoring added on `feature/ferrari-f40`; runtime integration and generated binary packets are still pending.
+Status: original procedural model and player/runtime integration are committed on `feature/ferrari-f40`; generated binary packets and automated build/test verification are in progress. Do not treat the branch as play-ready until the workflow passes.
 
 ## Goal
 
@@ -19,7 +19,7 @@ Add a distinct Ferrari F40-inspired late-1980s mid-engine sports car to STRADA w
 
 - [x] Added an original procedural F40-inspired coachwork and wheel assembly to `art/coachwork.py`.
 - [x] Extended the Blender exporter to author STR1 full and lite packets as authoring index 3 while reserving runtime asset ID 6 (`6.car` and `6-lite.car`); IDs 3–5 remain traffic meshes.
-- [ ] Run the Blender exporter and commit the generated binary packets.
+- [ ] Run the Blender exporter and commit the generated binary packets (automated GitHub Actions workflow).
 - [x] Reserve player ID 3 in the lineup while keeping its model files at asset ID 6 so traffic IDs 3–5 remain unchanged.
 
 To generate the model files in an environment with the project's Blender version and dependencies, run the existing exporter from the repository root with model ID `3` (use the same Blender command documented at the top of `art/coachwork.py`, followed by `-- 3`). The exporter writes `public/models/6.car` and `public/models/6-lite.car`; preview mode writes temporary files instead.
@@ -36,7 +36,7 @@ To generate the model files in an environment with the project's Blender version
 
 ## Important limitation
 
-A selectable F40 cannot safely be added by changing only the `lineup` array: the game would request model files that have not yet been generated/committed, and several simulation subsystems would use the wrong car's dimensions or tuning. The procedural authoring source is now present, but the car is **not yet selectable or playable**. Mark the integration complete only after the generated model packets, non-conflicting player ID, runtime/physics wiring, and tests are committed and verified.
+A selectable F40 cannot safely be added by changing only the `lineup` array: the game would request model files that have not yet been generated/committed, and several simulation subsystems would use the wrong car's dimensions or tuning. The source and runtime wiring are now present, but the car is **not yet confirmed playable** until its generated asset files are committed and the build/tests pass. Mark the integration complete only after the generated model packets, non-conflicting player ID, runtime/physics wiring, and tests are committed and verified.
 
 ## Acceptance checklist
 
