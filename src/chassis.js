@@ -21,7 +21,7 @@ export const setup=[
     nose:2.215,tail:2.208,redline:7440,gears:[82,133,191,243,292],
     corner:10.1,aero:.000089,delivery:.235,spring:.873,brakes:.646,lock:.524,boost:.941},
   {wb:2.45,radius:.342,front:.304,height:.43,inertia:1.51,drive:0,
-    nose:2.205,tail:2.205,redline:7500,gears:[67,108,151,203,263],
+    nose:2.205,tail:2.205,redline:7500,gears:[88,139,194,255,324],
     corner:10.7,aero:.00012,delivery:.19,spring:.94,brakes:.63,lock:.49,boost:.98}
 ]
 
