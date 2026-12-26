@@ -18,11 +18,11 @@ Add a distinct Ferrari F40-inspired late-1980s mid-engine sports car to STRADA w
 ## Current branch progress
 
 - [x] Added an original procedural F40-inspired coachwork and wheel assembly to `art/coachwork.py`.
-- [x] Extended the Blender exporter to author STR1 full and lite packets as model ID 3 (`3.car` and `3-lite.car`).
+- [x] Extended the Blender exporter to author STR1 full and lite packets as authoring index 3 while reserving runtime asset ID 6 (`6.car` and `6-lite.car`); IDs 3–5 remain traffic meshes.
 - [ ] Run the Blender exporter and commit the generated binary packets.
-- [ ] Reserve a non-conflicting player ID. **Do not expose model ID 3 in the player garage yet:** IDs 3–5 are currently traffic variants.
+- [x] Reserve player ID 3 in the lineup while keeping its model files at asset ID 6 so traffic IDs 3–5 remain unchanged.
 
-To generate the model files in an environment with the project's Blender version and dependencies, run the existing exporter from the repository root with model ID `3` (use the same Blender command documented at the top of `art/coachwork.py`, followed by `-- 3`). The exporter writes `public/models/3.car` and `public/models/3-lite.car`; preview mode writes temporary files instead.
+To generate the model files in an environment with the project's Blender version and dependencies, run the existing exporter from the repository root with model ID `3` (use the same Blender command documented at the top of `art/coachwork.py`, followed by `-- 3`). The exporter writes `public/models/6.car` and `public/models/6-lite.car`; preview mode writes temporary files instead.
 
 ## Implementation sequence
 
