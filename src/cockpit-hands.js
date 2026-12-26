@@ -46,7 +46,7 @@ export function makeGrip(){
     }
     return out.sub(heel).normalize()
   }
-  const rest=[0,1,2].map(id=>[-1,1].map(s=>{
+  const rest=[0,1,2,3].map(id=>[-1,1].map(s=>{
     const tangent=chord(id,s,s,0,new T.Vector3())
     const arc=heel.x-hoop(id,s,0,centre).x
     return {tangent,arc}
