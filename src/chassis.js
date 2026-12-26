@@ -33,15 +33,17 @@ export function setRatio(s,snap){
   const gears=cfg.gears
   const speed=s.kmh
   let next=s.vel<-.08||s.reverseHold>.39?-1:clamp(s.gear,1,gears.length)
-  // Keep the F40 on an explicit speed-based automatic path. This is separate
-  // from the user gearbox preference and cannot be blocked by a stale paddle
-  // state or a previous shift timer.
+  // The F40 uses its own simple speed-based automatic gearbox. Determine
+  // the target from speed with hysteresis, rather than relying on paddle
+  // state, engine RPM, or a stale shift timer.
   if(s.carId===3&&next>0){
     s.manual=false
     s.request=0
-    const point=.819+.15*s.throttle
-    while(next<gears.length&&speed>gears[next-1]*point)next++
-    while(next>1&&speed<gears[next-2]*(.585+.172*s.throttle))next--
+    const up=[0,48,82,125,180]
+    const down=[0,36,66,104,151]
+    next=clamp(next,1,gears.length)
+    while(next<gears.length&&speed>up[next]+s.throttle*8)next++
+    while(next>1&&speed<down[next-1])next--
   }else if(!snap&&s.manual&&!s.autopilot&&next>0){
     // The automatic clutch selects first again at a complete stop.
     // Buffer a single paddle pull through the previous torque cut. Check
