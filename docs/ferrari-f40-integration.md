@@ -1,6 +1,6 @@
 # Ferrari F40 integration plan
 
-Status: preparation only. This branch does not yet add a selectable car or change runtime behaviour.
+Status: procedural model authoring added on `feature/ferrari-f40`; runtime integration and generated binary packets are still pending.
 
 ## Goal
 
@@ -15,6 +15,15 @@ Add a distinct Ferrari F40-inspired late-1980s mid-engine sports car to STRADA w
 - `src/fleet.js` and `src/traffic.js` also use IDs 0–5 for the three player models and three traffic variants. ID 3 is therefore not a safe new player-car ID without a wider refactor.
 - `src/renderer.js`, `src/menu.js` and `src/main.js` are additional integration points for loading and selecting cars.
 
+## Current branch progress
+
+- [x] Added an original procedural F40-inspired coachwork and wheel assembly to `art/coachwork.py`.
+- [x] Extended the Blender exporter to author STR1 full and lite packets as model ID 3 (`3.car` and `3-lite.car`).
+- [ ] Run the Blender exporter and commit the generated binary packets.
+- [ ] Reserve a non-conflicting player ID. **Do not expose model ID 3 in the player garage yet:** IDs 3–5 are currently traffic variants.
+
+To generate the model files in an environment with the project's Blender version and dependencies, run the existing exporter from the repository root with model ID `3` (use the same Blender command documented at the top of `art/coachwork.py`, followed by `-- 3`). The exporter writes `public/models/3.car` and `public/models/3-lite.car`; preview mode writes temporary files instead.
+
 ## Implementation sequence
 
 1. **Reserve a non-conflicting player ID.** Update the player-car data model so player IDs are not assumed to be the same as the traffic variant IDs. Audit uses of `carId`, `variant`, `id % 3`, `lineup[id]` and fixed-length fleet arrays.
@@ -27,11 +36,11 @@ Add a distinct Ferrari F40-inspired late-1980s mid-engine sports car to STRADA w
 
 ## Important limitation
 
-A selectable F40 cannot safely be added by changing only the `lineup` array: the game would request missing binary model files and several simulation subsystems would use the wrong car's dimensions or tuning. This documentation commit is intentionally a preparation step, not a claim that the vehicle is already implemented. The integration should only be marked complete after the generated model packets and all runtime changes are committed and tested.
+A selectable F40 cannot safely be added by changing only the `lineup` array: the game would request model files that have not yet been generated/committed, and several simulation subsystems would use the wrong car's dimensions or tuning. The procedural authoring source is now present, but the car is **not yet selectable or playable**. Mark the integration complete only after the generated model packets, non-conflicting player ID, runtime/physics wiring, and tests are committed and verified.
 
 ## Acceptance checklist
 
-- [ ] Dedicated original full-resolution and lite model packets exist.
+- [ ] Dedicated original full-resolution and lite model packets exist and are committed.
 - [ ] F40 appears in the car selector and can switch to/from each existing player car.
 - [ ] Existing traffic variants remain unchanged.
 - [ ] Save/load works with the F40 selected.
