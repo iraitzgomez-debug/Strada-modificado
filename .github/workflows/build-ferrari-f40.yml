@@ -1,0 +1,59 @@
+name: Build Ferrari F40 assets
+
+on:
+  push:
+    branches:
+      - feature/ferrari-f40
+    paths:
+      - 'art/coachwork.py'
+      - 'src/**'
+      - 'package.json'
+      - '.github/workflows/build-ferrari-f40.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out F40 branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/ferrari-f40
+          fetch-depth: 0
+
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+
+      - name: Export full and lite F40 STR1 packets
+        run: |
+          blender --version
+          blender -b --factory-startup --threads 2 --python-exit-code 1 --python art/coachwork.py -- 3
+          test -s public/models/6.car
+          test -s public/models/6-lite.car
+
+      - name: Commit generated model assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/models/6.car public/models/6-lite.car
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate Ferrari F40 STR1 model assets"
+            git push origin HEAD:feature/ferrari-f40
+          else
+            echo "F40 model assets are already up to date."
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Production build
+        run: npm run build
+
+      - name: Unit tests
+        run: npm test
