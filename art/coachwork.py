@@ -3304,7 +3304,7 @@ def f40Wheels():
     for side in (-1,1):
         for axle,y in (('front',1.205),('rear',-1.245)):
             rear=axle=='rear'
-            radius=.342 if rear else .304
+            radius=.342
             x=side*(.805 if rear else .797)
             z=radius+.045
             lathe('F40 · Rubber tyre',(x,y,z),'x',
