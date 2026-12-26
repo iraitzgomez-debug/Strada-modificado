@@ -212,7 +212,7 @@ export class Renderer {
   }
   model(id){
     if(this.data[id])return Promise.resolve(this.data[id])
-    if(!this.models.has(id))this.models.set(id,vehicleData(id).then(model=>this.data[id]=model)
+    if(!this.models.has(id))this.models.set(id,vehicleData(id===3?6:id).then(model=>this.data[id]=model)
       .finally(()=>this.models.delete(id)))
     return this.models.get(id)
   }
