@@ -111,6 +111,8 @@ export class Strada {
       setTimeout(()=>loader.hidden=true,470)
     }
     this.ready=true
+    // Let the player choose one of the original cars or the Ferrari F40 before driving.
+    this.menu.show('garage')
     this.duo.ready()
     if(staging||import.meta.env.DEV||params.has('diagnostics')){
       Object.assign(window,{game,state:this.state,app:this,ready:true})
