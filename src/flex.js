@@ -7,7 +7,8 @@ import {roadPoint} from './route.js'
 const casings=[
   {lip:.268,stroke:.0076,front:.421},
   {lip:.279,stroke:.0068,front:.438},
-  {lip:.227,stroke:.0089,front:.484}
+  {lip:.227,stroke:.0089,front:.484},
+  {lip:.262,stroke:.0078,front:.42}
 ]
 
 const casingShader=/*glsl*/`
