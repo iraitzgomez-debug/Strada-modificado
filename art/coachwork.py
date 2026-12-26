@@ -36,8 +36,8 @@ bpy.context.preferences.filepaths.save_version = 0
 scene.unit_settings.system='METRIC'
 scene.name='Verona · Coachworks'
 
-MODELS = ('Corsa 6S','Falco R','Strale 82')
-LACQUER = ('Meteor grey','Vermilion','Lagoon green')
+MODELS = ('Corsa 6S','Falco R','Strale 82','Ferrari F40')
+LACQUER = ('Meteor grey','Vermilion','Lagoon green','Rosso corsa')
 material_cache = {}
 # Fixed shader slot order shared with motor.js and calipers.js.
 MATS = [
@@ -68,7 +68,7 @@ def make_materials(i):
     mats=[]
     for mid,(name,rgb,metal,rough) in enumerate(MATS):
         if mid==PAINT:
-            rgb=(rgb,(.49,.045,.009),(.075,.2,.17))[i]
+            rgb=(rgb,(.49,.045,.009),(.075,.2,.17),(.49,.012,.008))[i]
             name=LACQUER[i]+' · '+MODELS[i]
         key=f'{mid:02d} · {name}'
         if key in material_cache:
@@ -3247,18 +3247,109 @@ Saving this scene alone does not publish changes to the game.
     bpy.ops.wm.save_as_mainfile(filepath=str(path),compress=True)
 
 
+
+def f40Coachwork():
+    """Original, procedural F40-inspired body. Coordinates: nose +Y, Z up."""
+    U=seq(0,tau,N(40,20))[:-1]
+    # y, half-width, section centre height, section radius
+    sections=[
+        (2.205,.43,.515,.205),(2.12,.54,.535,.235),(1.88,.685,.548,.258),
+        (1.45,.755,.548,.268),(.92,.775,.55,.274),(.38,.806,.548,.282),
+        (-.32,.835,.552,.292),(-.95,.846,.562,.296),(-1.48,.825,.565,.298),
+        (-1.88,.724,.563,.285),(-2.205,.59,.548,.255)
+    ]
+    grid('F40 · Composite coachwork',U,sections,
+         lambda a,p:(p[1]*cos(a),p[0],p[2]+p[3]*sin(a)),PAINT,closedU=True)
+    # Low, tapered cabin and windscreen, with a separate dark glass canopy.
+    def canopy(u,v):
+        y=mix(.83,-.79,v)
+        w=mix(.43,.335,v)
+        z=mix(.775,.99,sin(pi*v)) + .014*(1-u*u)
+        return (u*w,y,z)
+    grid('F40 · Glazed cabin',seq(-1,1,N(20,10)),seq(0,1,N(18,8)),
+         canopy,GLASS)
+    # Window pillars and black seals make the canopy read as separate glazing.
+    for side in (-1,1):
+        tube('F40 · A pillar',[(side*.44,.82,.72),(side*.37,.39,.91),(side*.335,.12,.98)],.018,PIANO,7)
+        tube('F40 · rear pillar',[(side*.335,.12,.98),(side*.37,-.43,.89),(side*.43,-.78,.73)],.018,PIANO,7)
+        # Recessed side cooling intake and sill.
+        block('F40 · Side intake',(side*.786,-.47,.665),(.035,.49,.105),DARK,.018)
+        block('F40 · Side sill',(side*.755,-.16,.365),(.065,1.13,.075),PIANO,.012)
+        for j in range(4):
+            block('F40 · Intake louvre',(side*.809,-.65+j*.105,.684),(.018,.018,.078),ALLOY,.004)
+        ellipsoid('F40 · Front lamp lens',(side*.465,2.035,.662),(.145,.055,.036),GLASS,16,8)
+        ellipsoid('F40 · Rear lamp',(side*.465,-2.116,.635),(.115,.035,.048),STOP,16,8)
+        # Rear buttress from roof to engine deck.
+        tube('F40 · Rear buttress',[(side*.33,-.55,.87),(side*.43,-1.05,.82),(side*.58,-1.77,.76)],.047,PAINT,9)
+        block('F40 · Wing support',(side*.48,-1.91,.86),(.075,.13,.30),PIANO,.012)
+    # Front splitter and bumper, low nose, rear engine cover and recognisable wing.
+    block('F40 · Front splitter',(0,2.12,.315),(1.56,.31,.055),CARBON,.018)
+    block('F40 · Front bumper',(0,2.08,.445),(1.31,.16,.12),PAINT,.035)
+    block('F40 · Rear valance',(0,-2.13,.405),(1.31,.13,.13),PIANO,.022)
+    block('F40 · Rear wing blade',(0,-1.99,1.105),(1.79,.235,.075),PAINT,.025)
+    block('F40 · Wing trailing edge',(0,-2.105,1.095),(1.81,.035,.032),PIANO,.008)
+    # Rear louvres and tail panel details.
+    for j in range(7):
+        block('F40 · Engine-cover louvre',(0,-1.24+j*.075,.846),(1.02,.024,.018),PIANO,.006)
+    block('F40 · Rear grille',(0,-2.148,.55),(1.02,.018,.09),DARK,.006)
+    for side in (-1,1):
+        block('F40 · Mirror',(side*.67,.51,.785),(.13,.19,.075),PAINT,.025)
+        block('F40 · Front indicator',(side*.62,1.94,.548),(.11,.055,.026),GOLD,.008)
+    # A subtle cockpit instrument hood is visible through the glazing.
+    block('F40 · Dashboard',(0,.39,.775),(.68,.16,.055),PIANO,.012)
+
+
+def f40Wheels():
+    """Four original wheel assemblies sized for the F40's staggered tyres."""
+    for side in (-1,1):
+        for axle,y in (('front',1.205),('rear',-1.245)):
+            rear=axle=='rear'
+            radius=.342 if rear else .304
+            x=side*(.805 if rear else .797)
+            z=radius+.045
+            lathe('F40 · Rubber tyre',(x,y,z),'x',
+                  [(-.12,radius*.79),(-.105,radius*.96),(-.07,radius),( .07,radius),(.105,radius*.96),(.12,radius*.79)],TIRE,40)
+            lathe('F40 · Alloy rim',(x,y,z),'x',
+                  [(-.085,radius*.66),(-.075,radius*.78),(-.047,radius*.79),(.047,radius*.79),(.075,radius*.78),(.085,radius*.66)],ALLOY,36)
+            lathe('F40 · Brake disc',(x,y,z),'x',[(-.045,radius*.57),(.045,radius*.57)],SILVER,32)
+            lathe('F40 · Hub',(x,y,z),'x',[(-.092,.075),(-.07,.086),(.07,.086),(.092,.065)],PIANO,24)
+            for k in range(5):
+                a=tau*k/5
+                yy=y+radius*.37*cos(a); zz=z+radius*.37*sin(a)
+                block('F40 · Wheel spoke',(x,yy,zz),(.018,.19,.027),ALLOY,.006,angles=(a,0,0))
+            # The brake hardware is visible behind the spokes.
+            block('F40 · Brake caliper',(x+side*.035,y+.16,z+.015),(.055,.105,.115),RED,.014)
+
+
 def build(i,low):
-    global mats,col,lod
+    global mats,col,lod,car,wr,wf,wb,axles,tail,nose,track,hub,deckbase
     lod=low
-    chassis(i)
-    mats=make_materials(i)
-    title='Verona '+MODELS[i]
-    root=collection(title+(' LOD' if low else ''),scene.collection)
-    col=body=collection('Body',root)
-    shell()
-    trim()
-    col=wheels=collection('Wheel master',root)
-    wheel()
+    if i==3:
+        # Keep the F40 model asset generation independent of the three original chassis.
+        car=3
+        wr,wf=.342,.304
+        wb=2.45
+        axles=(-wb/2,wb/2)
+        tail,nose=-2.205,2.205
+        track,hub=1.61,.805
+        deckbase=.15
+        mats=make_materials(3)
+        title='Ferrari F40'
+        root=collection(title+(' LOD' if low else ''),scene.collection)
+        col=body=collection('Body',root)
+        f40Coachwork()
+        col=wheels=collection('Wheel master',root)
+        f40Wheels()
+    else:
+        chassis(i)
+        mats=make_materials(i)
+        title='Verona '+MODELS[i]
+        root=collection(title+(' LOD' if low else ''),scene.collection)
+        col=body=collection('Body',root)
+        shell()
+        trim()
+        col=wheels=collection('Wheel master',root)
+        wheel()
     data=struct.pack('<4s6f',b'STR1',hub,wr,wf,-axles[0],-axles[1],-tail)+packet(body)+packet(wheels)
     path=ROOT/'public'/'models'/('%s%s.car'%(i,'-lite' if low else ''))
     if preview:path=ROOT/'temp'/('v'+path.name)
@@ -3266,17 +3357,17 @@ def build(i,low):
     path.write_bytes(data)
     if low:
         for obj in list(root.all_objects):
-            mesh=obj.data
+            mesh_data=obj.data
             bpy.data.objects.remove(obj,do_unlink=True)
-            bpy.data.meshes.remove(mesh)
+            if mesh_data.users==0:bpy.data.meshes.remove(mesh_data)
         for group in (wheels,body,root):bpy.data.collections.remove(group)
-    elif save_scene:
+    elif save_scene and i!=3:
         workshop(root,body,wheels)
 
 
-only=sorted({int(c) for c in args if c.isdigit()}) or [0,1,2]
+only=sorted({int(c) for c in args if c.isdigit()}) or [0,1,2,3]
 if any(i>=len(MODELS) for i in only):
-    raise ValueError('Valid chassis IDs are 0, 1 and 2.')
+    raise ValueError('Valid chassis IDs are 0, 1, 2 and 3.')
 save_scene=('low' not in args and
             ((not preview and len(only)==len(MODELS)) or 'scene' in args))
 for i in only:
