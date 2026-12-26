@@ -3323,7 +3323,7 @@ def f40Wheels():
         a=tau*k/5
         yy=radius*.37*cos(a)
         zz=radius*.37*sin(a)
-        block('F40 · Five-spoke alloy',(0,yy,zz),(.018,radius*.59,.028),ALLOY,.006,angles=(a,0,0))
+        block('F40 · Five-spoke alloy',(0,yy,zz),(.018,radius*.72,.028),ALLOY,.006,angles=(a,0,0))
     block('F40 · Brake caliper',(.018,radius*.46,.035),(.052,.105,.12),RED,.014)
 
 
