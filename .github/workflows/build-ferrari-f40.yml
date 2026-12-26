@@ -67,5 +67,8 @@ jobs:
       - name: Production build
         run: npm run build
 
+      - name: Shader verification
+        run: npm run verify:shaders
+
       - name: Unit tests
         run: npm test
