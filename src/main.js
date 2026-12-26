@@ -203,6 +203,9 @@ export class Strada {
     if(id===3)this.prefs.paints[id]=lineup[id].tint
     await this.game.changeCar(id,this.prefs.paints[id])
     this.state.select(id)
+    // Apply the transmission mode immediately when changing cars; otherwise
+    // the previous car's manual/automatic state can persist in the F40.
+    this.state.manual=this.prefs.gearbox===1&&id!==3
     this.prefs.car=id
     this.applyDesign()
     this.save()
@@ -249,7 +252,8 @@ export class Strada {
     g.cockpit.hands=p.hands
     this.quality()
     s.assist=p.assist?'sport':'tour'
-    s.manual=p.gearbox===1
+    // The F40 uses automatic shifting by default so it cannot get stuck in first gear.
+    s.manual=p.gearbox===1&&s.carId!==3
     if(!s.manual)s.request=0
     if(!s.competing)s.difficulty=p.difficulty
     s.trafficEnabled=p.traffic&&!s.racing&&!s.competing&&!s.pair
