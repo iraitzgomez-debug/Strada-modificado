@@ -26,8 +26,7 @@ export function paint(p){
   return new T.Color(rgb).convertLinearToSRGB()
 }
 export async function vehicleData(id,lite=false){
-  const assetId=id===3?6:id
-  const res=await binary('./models/'+assetId+(lite?'-lite':'')+'.car')
+  const res=await binary('./models/'+id+(lite?'-lite':'')+'.car')
   if(!res.ok) throw Error('Vehicle '+id+' unavailable')
   const buf=await res.arrayBuffer()
   if(new Uint32Array(buf,0,1)[0]!==0x31525453) throw Error('Invalid vehicle data')
