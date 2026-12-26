@@ -8,6 +8,10 @@ on:
       - 'art/coachwork.py'
       - 'src/**'
       - 'package.json'
+      - 'package-lock.json'
+      - 'tests/**'
+      - 'index.html'
+      - 'src/style.css'
       - '.github/workflows/build-ferrari-f40.yml'
   workflow_dispatch:
 
@@ -17,6 +21,8 @@ concurrency:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   build:
@@ -72,3 +78,15 @@ jobs:
 
       - name: Unit tests
         run: npm test
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload playable site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Publish playable site
+        id: deployment
+        uses: actions/deploy-pages@v4
