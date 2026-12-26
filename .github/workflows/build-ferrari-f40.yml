@@ -32,9 +32,15 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-pip
+
+      - name: Install NumPy for Blender's Python runtime
+        run: |
+          python3 -m pip install --break-system-packages --target "$RUNNER_TEMP/blender-python-deps" --python-version 3.10 --only-binary=:all: --no-deps numpy==1.26.4
 
       - name: Export full and lite F40 STR1 packets
+        env:
+          PYTHONPATH: ${{ runner.temp }}/blender-python-deps
         run: |
           blender --version
           blender -b --factory-startup --threads 2 --python-exit-code 1 --python art/coachwork.py -- 3
