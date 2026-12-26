@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: f40-assets-${{ github.ref }}
+  group: f40-assets-v2-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
