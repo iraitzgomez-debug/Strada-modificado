@@ -13,7 +13,8 @@ async function readCars(){
   try{
     const cars=[]
     for(let id=0;id<lineup.length;id++){
-      cars.push({hero:await vehicleData(id),traffic:await vehicleData(id,true)})
+      const asset=id===3?6:id
+      cars.push({hero:await vehicleData(asset),traffic:await vehicleData(asset,true)})
     }
     return cars
   }finally{globalThis.fetch=original}
