@@ -3351,7 +3351,7 @@ def build(i,low):
         col=wheels=collection('Wheel master',root)
         wheel()
     data=struct.pack('<4s6f',b'STR1',hub,wr,wf,-axles[0],-axles[1],-tail)+packet(body)+packet(wheels)
-    path=ROOT/'public'/'models'/('%s%s.car'%(i,'-lite' if low else ''))
+    path=ROOT/'public'/'models'/('%s%s.car'%((6 if i==3 else i),'-lite' if low else ''))
     if preview:path=ROOT/'temp'/('v'+path.name)
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_bytes(data)
