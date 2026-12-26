@@ -3263,7 +3263,7 @@ def f40Coachwork():
         (2.205,.43,.515,.205),(2.12,.54,.535,.235),(1.88,.685,.548,.258),
         (1.45,.755,.548,.268),(.92,.775,.55,.274),(.38,.806,.548,.282),
         (-.32,.835,.552,.292),(-.95,.846,.562,.296),(-1.48,.825,.565,.298),
-        (-1.88,.724,.563,.285),(-2.205,.59,.548,.255)
+        (-1.88,.79,.563,.285),(-2.205,.775,.548,.255)
     ]
     grid('F40 · Composite coachwork',U,sections,
          lambda a,p:(p[1]*cos(a),p[0],p[2]+p[3]*sin(a)),PAINT,closedU=True)
@@ -3285,16 +3285,36 @@ def f40Coachwork():
         for j in range(4):
             block('F40 · Intake louvre',(side*.809,-.65+j*.105,.684),(.018,.018,.078),ALLOY,.004)
         ellipsoid('F40 · Front lamp lens',(side*.465,2.035,.662),(.145,.055,.036),GLASS,16,8)
-        ellipsoid('F40 · Rear lamp',(side*.465,-2.116,.635),(.115,.035,.048),STOP,16,8)
         # Rear buttress from roof to engine deck.
         tube('F40 · Rear buttress',[(side*.33,-.55,.87),(side*.43,-1.05,.82),(side*.58,-1.77,.76)],.047,PAINT,9)
         block('F40 · Wing support',(side*.48,-1.91,.86),(.075,.13,.30),PIANO,.012)
+    # Rear fascia: the wide black mesh panel and four circular lamps follow the
+    # reference F40, with amber outers and red inners around the F40 plate.
+    block('F40 · Rear black fascia',(0,-2.177,.635),(1.43,.038,.235),CARBON,.012)
+    block('F40 · Rear fascia lower edge',(0,-2.197,.493),(1.48,.025,.025),PIANO,.006)
+    for side in (-1,1):
+        ellipsoid('F40 · Outer amber rear lamp',(side*.625,-2.205,.647),(.071,.027,.071),GOLD,20,12)
+        ellipsoid('F40 · Outer lamp lens',(side*.625,-2.222,.647),(.049,.018,.05),STOP,20,12)
+        ellipsoid('F40 · Inner red rear lamp',(side*.405,-2.207,.647),(.073,.028,.073),STOP,20,12)
+        ellipsoid('F40 · Inner lamp hot spot',(side*.405,-2.226,.647),(.048,.016,.049),LED,20,12)
+    # Raised silver surround and a black plate with block-built F40 lettering.
+    block('F40 · Plate surround',(0,-2.207,.63),(.345,.018,.145),SILVER,.008)
+    block('F40 · Number plate',(0,-2.219,.63),(.321,.012,.121),PIANO,.004)
+    # Letter strokes are actual geometry, so the plate survives STR1 export.
+    for x,z,w,h in [(-.105,.661,.066,.012),(-.105,.632,.054,.011),(-.132,.642,.012,.057),
+                    (-.012,.661,.063,.012),(-.012,.632,.063,.012),(.006,.646,.012,.05),
+                    (.099,.661,.057,.012),(.099,.615,.057,.012),(.099,.638,.012,.049)]:
+        block('F40 · Plate lettering',(x,-2.229,z),(w,.006,h),IVORY,.001)
+    # Small silver emblem beside the plate.
+    tube('F40 · Rear emblem body',[(-.284,-2.219,.606),(-.266,-2.225,.635),(-.246,-2.225,.657),
+         (-.229,-2.222,.638),(-.218,-2.221,.616)],.009,SILVER,5)
+    tube('F40 · Rear emblem legs',[(-.264,-2.223,.626),(-.285,-2.225,.615),(-.294,-2.222,.602)],.006,SILVER,5)
     # Front splitter and bumper, low nose, rear engine cover and recognisable wing.
     block('F40 · Front splitter',(0,2.12,.315),(1.56,.31,.055),CARBON,.018)
     block('F40 · Front bumper',(0,2.08,.445),(1.31,.16,.12),PAINT,.035)
-    block('F40 · Rear valance',(0,-2.13,.405),(1.31,.13,.13),PIANO,.022)
-    block('F40 · Rear wing blade',(0,-1.99,1.105),(1.79,.235,.075),PAINT,.025)
-    block('F40 · Wing trailing edge',(0,-2.105,1.095),(1.81,.035,.032),PIANO,.008)
+    block('F40 · Rear valance',(0,-2.145,.405),(1.52,.13,.13),PAINT,.022)
+    block('F40 · Rear wing blade',(0,-1.99,1.105),(1.91,.255,.082),PAINT,.025)
+    block('F40 · Wing trailing edge',(0,-2.122,1.095),(1.93,.035,.034),PIANO,.008)
     # Rear louvres and tail panel details.
     for j in range(7):
         block('F40 · Engine-cover louvre',(0,-1.24+j*.075,.846),(1.02,.024,.018),PIANO,.006)
