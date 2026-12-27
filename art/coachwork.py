@@ -3374,6 +3374,56 @@ def f40Coachwork():
             block('F40 · Rear quarter extraction louvre',
                   (side*.72,-1.37-j*.065,.755),(.012,.036,.092),PIANO,.004,
                   angles=(.08,side*.04,0))
+    # Side glazing is separate from the dark roof panel: the F40's distinctive
+    # large door glass and rear quarter glass should read as real windows.
+    for side in (-1,1):
+        def sideGlass(u,v):
+            y=mix(.285,-.49,v)
+            zTop=mix(.888,.855,v)
+            zBottom=mix(.765,.735,v)
+            x=side*(mix(.414,.475,v)+.008*sin(pi*u))
+            z=mix(zBottom,zTop,u)
+            return (x,y,z)
+        grid('F40 · Door side glass',seq(0,1,N(12,6)),seq(0,1,N(14,8)),
+             sideGlass,GLASS)
+        # Black window seals, A/B pillars and the characteristic triangular
+        # rear quarter glazing/buttress outline.
+        tube('F40 · Door glass lower seal',[(side*.425,.285,.765),(side*.448,-.12,.748),
+             (side*.475,-.49,.735)],.012,PIANO,6)
+        tube('F40 · B pillar',[(side*.424,.02,.895),(side*.442,-.015,.82),
+             (side*.455,-.045,.752)],.014,PIANO,6)
+        tube('F40 · Quarter window edge',[(side*.445,-.12,.88),(side*.475,-.49,.855),
+             (side*.515,-.71,.765)],.014,PIANO,6)
+        # Fine door shut-lines and handle, kept subtle so they don't look
+        # like thick black decals on the composite body.
+        tube('F40 · Door shut line',[(side*.80,.30,.655),(side*.835,.18,.59),
+             (side*.85,-.16,.565),(side*.84,-.56,.58),(side*.79,-.78,.65)],.006,PIANO,5)
+        block('F40 · Flush door handle',(side*.858,-.16,.684),(.012,.105,.018),PIANO,.004)
+        # Sculpted wheel-arch lips: the dark inner line gives the front and
+        # rear fenders a readable radius around the actual wheel positions.
+        for cy in (-1.225,1.225):
+            arch=[]
+            for k in range(17):
+                a=pi*k/16
+                arch.append((side*.842,cy+.405*cos(a),.345+.405*sin(a)))
+            tube('F40 · Wheel arch lip',arch,.014,PAINT,7)
+        # Rear quarter intake surround and three recessed-looking horizontal
+        # vanes, replacing the generic vent appearance with layered geometry.
+        plate('F40 · Side intake surround',
+              [(side*.70,-.83),(side*.70,-.18),(side*.79,-.18),(side*.79,-.83)],
+              lambda x,y,d:(x,y,.716+d),CARBON,depth=.009,bevel=.004)
+        for j in range(3):
+            tube('F40 · Side intake vane',
+                 [(side*.718,-.76+j*.17,.724),(side*.774,-.76+j*.17,.724)],
+                 .008,ALLOY,5)
+    # Rear diffuser details beneath the tail panel.
+    block('F40 · Rear diffuser',(0,-2.095,.335),(1.34,.24,.035),CARBON,.012)
+    for x in (-.48,-.24,0,.24,.48):
+        block('F40 · Diffuser strake',(x,-2.105,.305),(.018,.21,.065),PIANO,.004)
+    # Refined headlamp glass and inset reflectors; keep the covers flush and dark.
+    for side in (-1,1):
+        block('F40 · Headlamp inner reflector',(side*.365,1.665,.808),(.125,.17,.004),PIANO,.004)
+        block('F40 · Headlamp highlight',(side*.365,1.665,.811),(.075,.115,.003),SILVER,.003)
     # A subtle cockpit instrument hood is visible through the glazing.
     block('F40 · Dashboard',(0,.39,.775),(.68,.16,.055),PIANO,.012)
 
