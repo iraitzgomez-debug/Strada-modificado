@@ -3260,18 +3260,31 @@ def f40Coachwork():
     U=seq(0,tau,N(40,20))[:-1]
     # y, half-width, section centre height, section radius
     sections=[
-        (2.205,.43,.515,.205),(2.12,.54,.535,.235),(1.88,.685,.548,.258),
-        (1.45,.755,.548,.268),(.92,.775,.55,.274),(.38,.806,.548,.282),
-        (-.32,.835,.552,.292),(-.95,.846,.562,.296),(-1.48,.825,.565,.298),
-        (-1.88,.79,.563,.285),(-2.205,.775,.548,.255)
+        # More faithful F40 plan view: broad rear shoulders, full front wings,
+        # and a tapered but not needle-thin nose. Dense stations avoid a low-poly
+        # "cigar" silhouette when the STR1 mesh is exported.
+        (2.205,.53,.505,.190),(2.145,.59,.520,.215),(2.035,.68,.532,.238),
+        (1.86,.77,.542,.255),(1.62,.835,.548,.266),(1.34,.875,.550,.272),
+        (1.02,.900,.552,.278),(.68,.925,.552,.284),(.34,.946,.555,.292),
+        (-.04,.963,.558,.298),(-.42,.975,.560,.301),(-.80,.978,.560,.302),
+        (-1.16,.975,.560,.302),(-1.48,.963,.558,.298),(-1.74,.942,.552,.290),
+        (-1.96,.914,.542,.276),(-2.105,.884,.530,.258),(-2.205,.855,.515,.238)
     ]
     grid('F40 · Composite coachwork',U,sections,
-         lambda a,p:(p[1]*cos(a),p[0],p[2]+p[3]*sin(a)),PAINT,closedU=True)
+         lambda a,p:(p[1]*superp(cos(a),.78),p[0],p[2]+p[3]*superp(sin(a),.82)),
+         PAINT,closedU=True)
     # Low, tapered cabin and windscreen, with a separate dark glass canopy.
     def canopy(u,v):
-        y=mix(.83,-.79,v)
-        w=mix(.43,.335,v)
-        z=mix(.775,.99,sin(pi*v)) + .014*(1-u*u)
+        # The F40 has a short, steep windscreen, a low roof and a long rear
+        # slope into the buttresses. Keep the centre crown subtle and the
+        # side glass tucked inside the body shoulders.
+        y=mix(.83,-.84,v)
+        w=mix(.425,.355,v)
+        roof= .985 + .012*(1-u*u)
+        front=mix(.755,roof,smooth(0,.39,v))
+        rear=mix(.755,roof,smooth(1,.58,v))
+        z=min(front,rear)
+        z += .008*(1-u*u)*sin(pi*v)
         return (u*w,y,z)
     grid('F40 · Glazed cabin',seq(-1,1,N(20,10)),seq(0,1,N(18,8)),
          canopy,GLASS)
@@ -3287,7 +3300,10 @@ def f40Coachwork():
         ellipsoid('F40 · Front lamp lens',(side*.465,2.035,.662),(.145,.055,.036),GLASS,16,8)
         # Rear buttress from roof to engine deck.
         tube('F40 · Rear buttress',[(side*.33,-.55,.87),(side*.43,-1.05,.82),(side*.58,-1.77,.76)],.047,PAINT,9)
-        block('F40 · Wing support',(side*.48,-1.91,.86),(.075,.13,.30),PIANO,.012)
+        # Slim black struts tie the wing to the rear deck instead of leaving it
+        # looking like a floating red bar.
+        tube('F40 · Wing support',[(side*.49,-1.88,.775),(side*.49,-1.925,.91),
+             (side*.49,-1.985,1.075)],.032,PIANO,8)
     # Rear fascia: the wide black mesh panel and four circular lamps follow the
     # reference F40, with amber outers and red inners around the F40 plate.
     block('F40 · Rear black fascia',(0,-2.235,.635),(1.43,.038,.235),CARBON,.012)
