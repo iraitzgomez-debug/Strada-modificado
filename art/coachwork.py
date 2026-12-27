@@ -3271,19 +3271,18 @@ def f40Coachwork():
         (-1.96,.914,.542,.276),(-2.105,.884,.530,.258),(-2.205,.855,.515,.238)
     ]
     grid('F40 · Composite coachwork',U,sections,
-         lambda a,p:(p[1]*superp(cos(a),.78),p[0],p[2]+p[3]*superp(sin(a),.82)),
+         lambda a,p:(p[1]*superp(cos(a),.62),p[0],p[2]+p[3]*superp(sin(a),1.42)),
          PAINT,closedU=True)
     # Low, tapered cabin and windscreen, with a separate dark glass canopy.
     def canopy(u,v):
-        # The F40 has a short, steep windscreen, a low roof and a long rear
-        # slope into the buttresses. Keep the centre crown subtle and the
-        # side glass tucked inside the body shoulders.
+        # F40 greenhouse: steep windscreen, short nearly-flat roof and a long,
+        # descending rear screen. The roof must peak around the middle, not at
+        # the tail; this longitudinal crown is the main silhouette cue.
         y=mix(.83,-.84,v)
-        w=mix(.425,.355,v)
-        roof= .985 + .012*(1-u*u)
-        front=mix(.755,roof,smooth(0,.39,v))
-        rear=mix(.755,roof,smooth(1,.58,v))
-        z=min(front,rear)
+        w=mix(.425,.355,smooth(0,.40,v))
+        rise=smooth(.015,.34,v)
+        fall=smooth(.54,1.0,v)
+        z=.748 + .304*rise*(1-fall)
         z += .008*(1-u*u)*sin(pi*v)
         return (u*w,y,z)
     grid('F40 · Glazed cabin',seq(-1,1,N(20,10)),seq(0,1,N(18,8)),
@@ -3379,7 +3378,9 @@ def f40Coachwork():
     for side in (-1,1):
         def sideGlass(u,v):
             y=mix(.285,-.49,v)
-            zTop=mix(.888,.855,v)
+            # Window top follows the raised roofline before tapering sharply
+            # into the rear buttress, rather than forming a low flat strip.
+            zTop=.888 + .155*smooth(0,.28,v) - .192*smooth(.52,1.0,v)
             zBottom=mix(.765,.735,v)
             x=side*(mix(.414,.475,v)+.008*sin(pi*u))
             z=mix(zBottom,zTop,u)
