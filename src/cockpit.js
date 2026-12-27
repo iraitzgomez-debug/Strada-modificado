@@ -1043,7 +1043,10 @@ export async function loadCockpit(u){
   function update(s,cam,car,photo=null,glance=0){
     const index=car.data.id
     if(active!==index){
-      const shape=models[index]
+      // The Ferrari F40 body is model ID 3, while cockpit.bin currently
+      // contains only the original three cabin meshes. Fall back safely until
+      // a dedicated F40 cockpit mesh is exported.
+      const shape=models[index]??models[0]
       body.geometry=shape.cabin
       wheel.geometry=shape.wheel
       if(shape.gloves)hands.geometry=shape.gloves
@@ -1074,9 +1077,9 @@ export async function loadCockpit(u){
     weather.update(s,car.panelDamage,index)
     root.position.copy(car.shell.position).applyQuaternion(car.quaternion).add(car.position)
     root.quaternion.copy(car.quaternion).multiply(car.shell.quaternion)
-    wheel.rotation.z=clamp(-(s.steer||0)*[9.52,7.37,10.8][index],-4.43,4.43)
+    wheel.rotation.z=clamp(-(s.steer||0)*([9.52,7.37,10.8][index]??9.52),-4.43,4.43)
     for(const z of depth)z.visible=!!(api.depthEnabled&&!photo)
-    hands.visible=!!(!photo&&api.hands&&models[index].gloves)
+    hands.visible=!!(!photo&&api.hands&&(models[index]??models[0]).gloves)
     if(hands.visible)grip.pose(index,wheel.rotation.z)
     else grip.release()
     units.carInverse.value.setFromMatrix4(m.makeRotationFromQuaternion(root.quaternion)).transpose()
