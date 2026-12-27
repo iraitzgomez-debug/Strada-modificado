@@ -3322,6 +3322,42 @@ def f40Coachwork():
     for side in (-1,1):
         block('F40 · Mirror',(side*.67,.51,.785),(.13,.19,.075),PAINT,.025)
         block('F40 · Front indicator',(side*.62,1.94,.548),(.11,.055,.026),GOLD,.008)
+    # Period-correct front details: closed pop-up headlamp lids, clear indicator covers,
+    # paired NACA ducts and the broad three-part lower air intake.
+    for side in (-1,1):
+        block('F40 · Pop-up headlamp lid',(side*.365,1.66,.786),(.245,.39,.028),PAINT,.018,
+              angles=(.035,side*-.025,side*-.035))
+        block('F40 · Headlamp cover glass',(side*.365,1.665,.802),(.188,.245,.008),GLASS,.012)
+        block('F40 · Headlamp reflector',(side*.365,1.665,.808),(.112,.155,.006),SILVER,.008)
+        block('F40 · Front corner indicator',(side*.605,1.91,.601),(.105,.075,.025),GOLD,.01)
+        # NACA-shaped dark inlets on the bonnet, represented as tapered inset panels.
+        plate('F40 · Bonnet NACA duct',
+              [(side*.17,1.16),(side*.37,1.16),(side*.325,1.43),(side*.205,1.43)],
+              lambda x,y,d:(x,y,.806+d),DARK,depth=.008,bevel=.001)
+        for j in range(3):
+            tube('F40 · Front brake outlet louvre',
+                 [(side*.69,1.23-j*.07,.57),(side*.70,1.23-j*.07,.625)],.009,PIANO,5)
+    block('F40 · Central front intake',(0,2.185,.438),(1.02,.025,.115),DARK,.012)
+    block('F40 · Intake upper lip',(0,2.195,.503),(1.10,.035,.018),PIANO,.006)
+    for side in (-1,1):
+        block('F40 · Front side brake duct',(side*.49,2.155,.425),(.25,.035,.105),CARBON,.014)
+    # Characteristic vertical extraction slots behind the front wheel arches.
+    for side in (-1,1):
+        for j in range(4):
+            block('F40 · Front wing extraction slot',(side*.716,.73-j*.075,.615),
+                  (.018,.035,.105),PIANO,.006,angles=(.08,side*.08,0))
+    # Three central exhaust outlets: two banks and the small wastegate outlet.
+    for x,r in [(-.115,.043),(0,.032),(.115,.043)]:
+        lathe('F40 · Triple exhaust tip',(x,-2.235,.438),'y',
+              [(-.018,r*.82),(-.012,r),( .012,r),(.018,r*.82)],CHROME,20)
+        lathe('F40 · Exhaust dark bore',(x,-2.256,.438),'y',
+              [(-.004,r*.68),(.004,r*.68)],PIANO,16)
+    # The rear deck gets a continuous bank of closely spaced cooling slats.
+    for side in (-1,1):
+        for j in range(8):
+            block('F40 · Rear quarter extraction louvre',
+                  (side*.72,-1.37-j*.065,.755),(.012,.036,.092),PIANO,.004,
+                  angles=(.08,side*.04,0))
     # A subtle cockpit instrument hood is visible through the glazing.
     block('F40 · Dashboard',(0,.39,.775),(.68,.16,.055),PIANO,.012)
 
