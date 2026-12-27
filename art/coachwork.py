@@ -3263,12 +3263,12 @@ def f40Coachwork():
         # More faithful F40 plan view: broad rear shoulders, full front wings,
         # and a tapered but not needle-thin nose. Dense stations avoid a low-poly
         # "cigar" silhouette when the STR1 mesh is exported.
-        (2.205,.53,.505,.190),(2.145,.59,.520,.215),(2.035,.68,.532,.238),
-        (1.86,.77,.542,.255),(1.62,.835,.548,.266),(1.34,.875,.550,.272),
-        (1.02,.900,.552,.278),(.68,.925,.552,.284),(.34,.946,.555,.292),
-        (-.04,.963,.558,.298),(-.42,.975,.560,.301),(-.80,.978,.560,.302),
-        (-1.16,.975,.560,.302),(-1.48,.963,.558,.298),(-1.74,.942,.552,.290),
-        (-1.96,.914,.542,.276),(-2.105,.884,.530,.258),(-2.205,.855,.515,.238)
+        (2.179,.54,.505,.190),(2.125,.61,.520,.215),(2.015,.69,.532,.238),
+        (1.84,.78,.542,.255),(1.60,.845,.548,.266),(1.32,.885,.550,.272),
+        (1.00,.910,.552,.278),(.66,.935,.552,.284),(.32,.956,.555,.292),
+        (-.04,.973,.558,.298),(-.42,.985,.560,.301),(-.80,.985,.560,.302),
+        (-1.16,.982,.560,.302),(-1.48,.970,.558,.298),(-1.74,.949,.552,.290),
+        (-1.94,.918,.542,.276),(-2.075,.884,.530,.258),(-2.179,.855,.515,.238)
     ]
     grid('F40 · Composite coachwork',U,sections,
          lambda a,p:(p[1]*superp(cos(a),.62),p[0],p[2]+p[3]*superp(sin(a),1.42)),
@@ -3330,6 +3330,10 @@ def f40Coachwork():
     block('F40 · Rear valance',(0,-2.145,.405),(1.52,.13,.13),PAINT,.022)
     block('F40 · Rear wing blade',(0,-1.99,1.105),(1.91,.255,.082),PAINT,.025)
     block('F40 · Wing trailing edge',(0,-2.122,1.095),(1.93,.035,.034),PIANO,.008)
+    # Endplates give the original F40 wing its tall, squared-off silhouette.
+    for side in (-1,1):
+        block('F40 · Wing endplate',(side*.955,-2.015,1.105),(.035,.285,.205),PAINT,.012)
+        block('F40 · Wing endplate lower trim',(side*.956,-2.02,1.005),(.038,.245,.018),PIANO,.004)
     # Rear louvres and tail panel details.
     for j in range(7):
         block('F40 · Engine-cover louvre',(0,-1.24+j*.075,.846),(1.02,.024,.018),PIANO,.006)
@@ -3425,6 +3429,11 @@ def f40Coachwork():
     for side in (-1,1):
         block('F40 · Headlamp inner reflector',(side*.365,1.665,.808),(.125,.17,.004),PIANO,.004)
         block('F40 · Headlamp highlight',(side*.365,1.665,.811),(.075,.115,.003),SILVER,.003)
+    # Fine centre crease and paired bonnet shut-lines catch highlights in motion.
+    tube('F40 · Bonnet centre crease',[(0,1.72,.795),(0,1.35,.806),(0,.95,.808),(0,.60,.800)],.004,PAINT,5)
+    for side in (-1,1):
+        tube('F40 · Bonnet panel seam',[(side*.49,1.69,.784),(side*.53,1.35,.775),
+             (side*.55,.98,.766)],.0035,PIANO,5)
     # A subtle cockpit instrument hood is visible through the glazing.
     block('F40 · Dashboard',(0,.39,.775),(.68,.16,.055),PIANO,.012)
 
