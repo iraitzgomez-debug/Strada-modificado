@@ -106,7 +106,11 @@ function powertrain(s,cfg,dt){
     :throttle*(1-smooth(.952,1.008,load))
   const boostLag=opening>s.driveLoad?1/cfg.delivery:20
   s.driveLoad=damp(s.driveLoad,opening,boostLag,dt)
-  const shiftCut=s.shift>0?smooth(1,.77,s.shift/s.shiftLength)*smooth(.03,.59,s.shift/s.shiftLength):0
+  // The F40's speed-based automatic gearbox changes ratio instantly; applying
+  // the shared torque-cut envelope made its drive force collapse during each
+  // shift and could leave it feeling as if the car had frozen. Keep the visual
+  // shift timer, but do not interrupt engine torque on this car.
+  const shiftCut=s.carId===3?0:s.shift>0?smooth(1,.77,s.shift/s.shiftLength)*smooth(.03,.59,s.shift/s.shiftLength):0
   const torque=(.735+.465*sin(clamp((load+.13)*2.522,0,Math.PI)))*cfg.boost
   const hp=s.car.power
   const power=hp*745.7*.893/s.car.weight
