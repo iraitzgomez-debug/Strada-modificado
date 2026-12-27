@@ -66,10 +66,17 @@ export function setRatio(s,snap){
   }
   if(next!==s.gear&&(snap||next===-1||s.gear===-1||s.shift<=0||s.carId===3)){
     if(!snap&&speed>12&&next>0){
-      const length=next>s.gear?[.151,.092,.243,.126,.112][s.carId]??.126:.126
-      s.shiftFrom=s.gear
-      s.shift=s.shiftLength=length
-      s.downshift=next<s.gear
+      if(s.carId===3){
+        // The F40 has a direct automatic ratio change: do not leave a
+        // clutch/shift transient active after changing the selected gear.
+        s.shift=s.shiftLength=0
+        s.downshift=false
+      }else{
+        const length=next>s.gear?[.151,.092,.243,.126,.112][s.carId]??.126:.126
+        s.shiftFrom=s.gear
+        s.shift=s.shiftLength=length
+        s.downshift=next<s.gear
+      }
       s.event('shift',next-s.gear)
     }
     s.gear=next
