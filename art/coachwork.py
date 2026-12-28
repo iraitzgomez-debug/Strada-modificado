@@ -3415,12 +3415,14 @@ def f40Coachwork():
         # Rear quarter intake surround and three recessed-looking horizontal
         # vanes, replacing the generic vent appearance with layered geometry.
         plate('F40 · Side intake surround',
-              [(side*.70,-.83),(side*.70,-.18),(side*.79,-.18),(side*.79,-.83)],
-              lambda x,y,d:(x,y,.716+d),CARBON,depth=.009,bevel=.004)
+              [(side*.685,-.79),(side*.685,-.29),(side*.765,-.15),(side*.815,-.77)],
+              lambda x,y,d:(x,y,.716+d),CARBON,depth=.012,bevel=.004)
+        # Three slanted vanes sit deep in the broad rear-quarter cooling inlet.
         for j in range(3):
+            y=-.69+j*.16
             tube('F40 · Side intake vane',
-                 [(side*.718,-.76+j*.17,.724),(side*.774,-.76+j*.17,.724)],
-                 .008,ALLOY,5)
+                 [(side*.704,y,.729),(side*.786,y+.035,.729)],
+                 .009,ALLOY,6)
     # Rear diffuser details beneath the tail panel.
     block('F40 · Rear diffuser',(0,-2.095,.335),(1.34,.24,.035),CARBON,.012)
     for x in (-.48,-.24,0,.24,.48):
@@ -3458,11 +3460,21 @@ def f40Wheels():
           [(-width*.37,radius*.57),(width*.37,radius*.57)],STEEL,36)
     lathe('F40 · Hub',o,'x',
           [(-width*.76,.073),(-width*.65,.086),(width*.65,.086),(width*.76,.066)],PIANO,28)
+    # The F40's five split-spoke star wheel, modelled as slender metal branches
+    # rather than rectangular bars so the openings remain visible while driving.
+    face=width*.78
     for k in range(5):
         a=tau*k/5
-        yy=radius*.37*cos(a)
-        zz=radius*.37*sin(a)
-        block('F40 · Five-spoke alloy',(0,yy,zz),(.018,radius*.72,.028),ALLOY,.006,angles=(a,0,0))
+        inner=(radius*.10*cos(a),radius*.10*sin(a))
+        split=(radius*.225*cos(a),radius*.225*sin(a))
+        for da in (-.16,.16):
+            tip=(radius*.345*cos(a+da),radius*.345*sin(a+da))
+            tube('F40 · Split five-spoke alloy',[(face,inner[0],inner[1]),
+                 (face,split[0],split[1]),(face,tip[0],tip[1])],.014,ALLOY,7)
+        # Five small wheel bolts around the centre lock.
+        ellipsoid('F40 · Wheel bolt',(face+.004,radius*.12*cos(a),radius*.12*sin(a)),
+                  (.008,.012,.012),SILVER,10,6)
+    ellipsoid('F40 · Yellow wheel centre',(face+.006,0,0),(.012,.052,.052),GOLD,16,10)
     block('F40 · Brake caliper',(.018,radius*.46,.035),(.052,.105,.12),RED,.014)
 
 
