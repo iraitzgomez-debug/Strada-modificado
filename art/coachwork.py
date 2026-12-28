@@ -3539,7 +3539,7 @@ def f40Wheels():
     """One centred wheel master; Motor instantiates it at all four hubs."""
     o=(0,0,0)
     width=.145
-    radius=.342
+    radius=.362  # Match the rear wheel master to the revised arch-fit radius
     lathe('F40 · Rubber tyre',o,'x',
           [(-width,radius*.79),(-width*.94,radius*.96),(-width*.65,radius),
            (width*.65,radius),(width*.94,radius*.96),(width,radius*.79)],TIRE,48)
@@ -3579,7 +3579,7 @@ def build(i,low):
     if i==3:
         # Keep the F40 model asset generation independent of the three original chassis.
         car=3
-        wr,wf=.342,.326
+        wr,wf=.362,.346  # Slightly larger tyres to fill the STL wheel arches
         wb=2.45
         axles=(-wb/2,wb/2)
         tail,nose=-2.205,2.205
