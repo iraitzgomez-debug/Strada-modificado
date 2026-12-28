@@ -3275,7 +3275,7 @@ def importF40Stl():
     scale=4.358/16.2
     cx=(4.850794792175293+12.424795150756836)/2
     cy=(-11.656479835510254+4.543519973754883)/2
-    zhub=.04  # Lower the body 2 cm from the last build to tighten wheel-arch clearance
+    zhub=.03  # Raise the body 1 cm to preserve tyre clearance and avoid burying the underbody
     verts=[]; faces=[]; lookup={}
     def vertex(x,y,z):
         p=((x-cx)*scale,(y-cy)*scale,z*scale-zhub)
