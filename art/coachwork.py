@@ -3298,12 +3298,8 @@ def importF40Stl():
     # allowing tyres, glazing and trim to receive useful finishes independently.
     bpy.ops.object.select_all(action='DESELECT')
     obj.select_set(True);bpy.context.view_layer.objects.active=obj
-    bpy.ops.object.mode_set(mode='EDIT')
-    bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.mesh.merge_by_distance(threshold=.00002)
-    bpy.ops.object.mode_set(mode='OBJECT')
-    bpy.ops.object.select_all(action='DESELECT')
-    obj.select_set(True);bpy.context.view_layer.objects.active=obj
+    # Vertices were already deduplicated while parsing the STL, so no
+    # merge-by-distance operator is needed (it is unavailable in Blender 4.0).
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.mesh.separate(type='LOOSE')
