@@ -3264,11 +3264,11 @@ def f40Coachwork():
         # and a tapered but not needle-thin nose. Dense stations avoid a low-poly
         # "cigar" silhouette when the STR1 mesh is exported.
         (2.179,.54,.505,.190),(2.125,.61,.520,.215),(2.015,.69,.532,.238),
-        (1.84,.78,.542,.255),(1.60,.845,.548,.266),(1.32,.885,.550,.272),
-        (1.00,.910,.552,.278),(.66,.935,.552,.284),(.32,.956,.555,.292),
-        (-.04,.973,.558,.298),(-.42,.985,.560,.301),(-.80,.985,.560,.302),
-        (-1.16,.982,.560,.302),(-1.48,.970,.558,.298),(-1.74,.949,.552,.290),
-        (-1.94,.918,.542,.276),(-2.075,.884,.530,.258),(-2.179,.855,.515,.238)
+        (1.84,.79,.542,.255),(1.60,.855,.548,.266),(1.32,.895,.550,.272),
+        (1.00,.925,.552,.278),(.66,.950,.552,.284),(.32,.970,.555,.292),
+        (-.04,.985,.558,.298),(-.42,.995,.560,.301),(-.80,.995,.560,.302),
+        (-1.16,.995,.560,.302),(-1.48,.985,.558,.298),(-1.74,.965,.552,.290),
+        (-1.94,.932,.542,.276),(-2.075,.894,.530,.258),(-2.179,.855,.515,.238)
     ]
     grid('F40 · Composite coachwork',U,sections,
          lambda a,p:(p[1]*superp(cos(a),.62),p[0],p[2]+p[3]*superp(sin(a),1.42)),
@@ -3291,11 +3291,20 @@ def f40Coachwork():
     for side in (-1,1):
         tube('F40 · A pillar',[(side*.44,.82,.72),(side*.37,.39,.91),(side*.335,.12,.98)],.018,PIANO,7)
         tube('F40 · rear pillar',[(side*.335,.12,.98),(side*.37,-.43,.89),(side*.43,-.78,.73)],.018,PIANO,7)
-        # Recessed side cooling intake and sill.
-        block('F40 · Side intake',(side*.786,-.47,.665),(.035,.49,.105),DARK,.018)
+        # Large, unmistakable F40 rear-quarter NACA-style side scoop.
+        # Layered dark opening and red edge make the inlet read as a deep cut,
+        # not a small generic vent pasted onto the body.
+        plate('F40 · Deep side air intake',
+              [(side*.795,-.83),(side*.795,-.24),(side*.855,-.12),
+               (side*.932,-.76),(side*.895,-.86)],
+              lambda x,y,d:(x,y,.688+d),CARBON,depth=.016,bevel=.006)
+        tube('F40 · Intake upper lip',[(side*.80,-.24,.704),(side*.855,-.12,.704),
+             (side*.932,-.76,.704)],.012,PAINT,6)
         block('F40 · Side sill',(side*.755,-.16,.365),(.065,1.13,.075),PIANO,.012)
         for j in range(4):
-            block('F40 · Intake louvre',(side*.809,-.65+j*.105,.684),(.018,.018,.078),ALLOY,.004)
+            y=-.72+j*.115
+            tube('F40 · Deep intake louvre',[(side*.812,y,.713),(side*.889,y+.035,.713)],
+                 .012,ALLOY,6)
         ellipsoid('F40 · Front lamp lens',(side*.465,2.035,.662),(.145,.055,.036),GLASS,16,8)
         # Rear buttress from roof to engine deck.
         tube('F40 · Rear buttress',[(side*.33,-.55,.87),(side*.43,-1.05,.82),(side*.58,-1.77,.76)],.047,PAINT,9)
@@ -3328,8 +3337,9 @@ def f40Coachwork():
     block('F40 · Front splitter',(0,2.12,.315),(1.56,.31,.055),CARBON,.018)
     block('F40 · Front bumper',(0,2.08,.445),(1.31,.16,.12),PAINT,.035)
     block('F40 · Rear valance',(0,-2.145,.405),(1.52,.13,.13),PAINT,.022)
-    block('F40 · Rear wing blade',(0,-1.99,1.105),(1.91,.255,.082),PAINT,.025)
-    block('F40 · Wing trailing edge',(0,-2.122,1.095),(1.93,.035,.034),PIANO,.008)
+    block('F40 · Rear wing blade',(0,-1.99,1.105),(1.94,.285,.092),PAINT,.025)
+    block('F40 · Wing trailing edge',(0,-2.137,1.095),(1.96,.035,.034),PIANO,.008)
+    block('F40 · Wing upper plane',(0,-1.985,1.157),(1.78,.205,.018),PAINT,.008)
     # Endplates give the original F40 wing its tall, squared-off silhouette.
     for side in (-1,1):
         block('F40 · Wing endplate',(side*.955,-2.015,1.105),(.035,.285,.205),PAINT,.012)
