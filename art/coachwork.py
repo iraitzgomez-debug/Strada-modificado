@@ -3255,6 +3255,93 @@ Saving this scene alone does not publish changes to the game.
 
 
 
+
+def importF40Stl():
+    """Import the supplied, dimensionally scaled F40 STL as the primary body mesh."""
+    path=ROOT/'art'/'F40.stl'
+    if not path.is_file():
+        f40Coachwork()
+        return
+    raw=path.read_bytes()
+    if len(raw)<84:
+        raise ValueError('art/F40.stl is too short to be a valid binary STL')
+    count=struct.unpack_from('<I',raw,80)[0]
+    if count<1 or 84+count*50>len(raw):
+        raise ValueError('art/F40.stl is not a valid binary STL')
+    # The source mesh measures 16.2 units long. Scale it to the F40's
+    # 4.358 m wheel-to-bumper length and centre it on STRADA's vehicle origin.
+    scale=4.358/16.2
+    cx=(4.850794792175293+12.424795150756836)/2
+    cy=(-11.656479835510254+4.543519973754883)/2
+    zhub=.32
+    verts=[]; faces=[]; lookup={}
+    def vertex(x,y,z):
+        p=((x-cx)*scale,(y-cy)*scale,z*scale-zhub)
+        key=tuple(round(q,6) for q in p)
+        idx=lookup.get(key)
+        if idx is None:
+            idx=len(verts);lookup[key]=idx;verts.append(p)
+        return idx
+    for i in range(count):
+        off=84+i*50+12
+        tri=[]
+        for j in range(3):
+            x,y,z=struct.unpack_from('<3f',raw,off+j*12)
+            tri.append(vertex(x,y,z))
+        faces.append(tuple(tri))
+    mesh_data=bpy.data.meshes.new('Ferrari F40 · STL geometry')
+    mesh_data.from_pydata(verts,[],faces);mesh_data.update()
+    obj=bpy.data.objects.new('Ferrari F40 · Imported STL',mesh_data)
+    col.objects.link(obj)
+    mesh_data.materials.append(mats[PAINT])
+    # STL has no material slots. Separate disconnected shells where possible,
+    # allowing tyres, glazing and trim to receive useful finishes independently.
+    bpy.ops.object.select_all(action='DESELECT')
+    obj.select_set(True);bpy.context.view_layer.objects.active=obj
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.mesh.merge_by_distance(threshold=.00002)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.object.select_all(action='DESELECT')
+    obj.select_set(True);bpy.context.view_layer.objects.active=obj
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.mesh.separate(type='LOOSE')
+    bpy.ops.object.mode_set(mode='OBJECT')
+    parts=list(bpy.context.selected_objects)
+    if not parts: parts=[obj]
+    for part in parts:
+        if part.type!='MESH': continue
+        # Rebuild bounds from local vertices; objects are already in game space.
+        coords=[v.co for v in part.data.vertices]
+        if not coords: continue
+        lo=[min(v[k] for v in coords) for k in range(3)]
+        hi=[max(v[k] for v in coords) for k in range(3)]
+        dims=[hi[k]-lo[k] for k in range(3)]
+        mid=[(lo[k]+hi[k])*.5 for k in range(3)]
+        dx,dy,dz=dims; mx,my,mz=mid
+        # Wheels are moving parts in STRADA; omit STL wheel shells so the
+        # separately animated wheel master remains in control.
+        wheel_zone=abs(mx)>.57 and .72<abs(my)<1.62 and -.12<mz<.48
+        wheel_shape=dx<.43 and .43<dy<.91 and .43<dz<.91
+        if wheel_zone and wheel_shape:
+            data=part.data
+            bpy.data.objects.remove(part,do_unlink=True)
+            if data.users==0:bpy.data.meshes.remove(data)
+            continue
+        mat=PAINT
+        # Separate canopy/window islands are usually narrow, elevated shells.
+        if (mz>.53 and hi[2]>.59 and dx<1.25 and dy<1.75 and
+                abs(mx)<.68 and -.95<my<.95):
+            mat=GLASS
+        # Small underbody / grille islands get a dark finish.
+        elif dz<.16 and mz<.46 and (abs(my)>1.35 or abs(mx)>.55):
+            mat=CARBON
+        part.data.materials.clear()
+        part.data.materials.append(mats[mat])
+        for poly in part.data.polygons: poly.use_smooth=True
+    print('Ferrari F40 STL imported:',count,'triangles',len(verts),'vertices',flush=True)
+
 def f40Coachwork():
     """Original, procedural F40-inspired body. Coordinates: nose +Y, Z up."""
     U=seq(0,tau,N(40,20))[:-1]
@@ -3504,7 +3591,7 @@ def build(i,low):
         title='Ferrari F40'
         root=collection(title+(' LOD' if low else ''),scene.collection)
         col=body=collection('Body',root)
-        f40Coachwork()
+        importF40Stl()
         col=wheels=collection('Wheel master',root)
         f40Wheels()
     else:
