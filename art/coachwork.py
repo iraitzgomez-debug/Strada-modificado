@@ -3278,7 +3278,7 @@ def importF40Stl():
     zhub=.03  # Raise the body 1 cm to preserve tyre clearance and avoid burying the underbody
     verts=[]; faces=[]; lookup={}
     def vertex(x,y,z):
-        p=((x-cx)*scale,(y-cy)*scale,z*scale-zhub)
+        p=((x-cx)*scale,-(y-cy)*scale,z*scale-zhub)
         key=tuple(round(q,6) for q in p)
         idx=lookup.get(key)
         if idx is None:
