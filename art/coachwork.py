@@ -3275,7 +3275,7 @@ def importF40Stl():
     scale=4.358/16.2
     cx=(4.850794792175293+12.424795150756836)/2
     cy=(-11.656479835510254+4.543519973754883)/2
-    zhub=.22  # Raise the imported body by 10 cm to meet the animated wheel arches
+    zhub=.02  # Raise the imported body by 30 cm total to meet the animated wheel arches
     verts=[]; faces=[]; lookup={}
     def vertex(x,y,z):
         p=((x-cx)*scale,(y-cy)*scale,z*scale-zhub)
