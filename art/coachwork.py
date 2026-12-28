@@ -3275,7 +3275,7 @@ def importF40Stl():
     scale=4.358/16.2
     cx=(4.850794792175293+12.424795150756836)/2
     cy=(-11.656479835510254+4.543519973754883)/2
-    zhub=.02  # Raise the imported body by 30 cm total to meet the animated wheel arches
+    zhub=.04  # Lower the body 2 cm from the last build to tighten wheel-arch clearance
     verts=[]; faces=[]; lookup={}
     def vertex(x,y,z):
         p=((x-cx)*scale,(y-cy)*scale,z*scale-zhub)
@@ -3579,7 +3579,7 @@ def build(i,low):
     if i==3:
         # Keep the F40 model asset generation independent of the three original chassis.
         car=3
-        wr,wf=.342,.304
+        wr,wf=.342,.326
         wb=2.45
         axles=(-wb/2,wb/2)
         tail,nose=-2.205,2.205
