@@ -68,7 +68,9 @@ def make_materials(i):
     mats=[]
     for mid,(name,rgb,metal,rough) in enumerate(MATS):
         if mid==PAINT:
-            rgb=(rgb,(.49,.045,.009),(.075,.2,.17),(.49,.012,.008))[i]
+            rgb=(rgb,(.49,.045,.009),(.075,.2,.17),(.64,.012,.006))[i]
+            if i==3:
+                metal,rough=.24,.23
             name=LACQUER[i]+' · '+MODELS[i]
         key=f'{mid:02d} · {name}'
         if key in material_cache:
@@ -3273,7 +3275,7 @@ def importF40Stl():
     scale=4.358/16.2
     cx=(4.850794792175293+12.424795150756836)/2
     cy=(-11.656479835510254+4.543519973754883)/2
-    zhub=.32
+    zhub=.22  # Raise the imported body by 10 cm to meet the animated wheel arches
     verts=[]; faces=[]; lookup={}
     def vertex(x,y,z):
         p=((x-cx)*scale,(y-cy)*scale,z*scale-zhub)
