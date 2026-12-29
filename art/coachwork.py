@@ -3331,7 +3331,7 @@ def importF40Stl():
         bpy.ops.mesh.select_all(action='SELECT')
         bpy.ops.mesh.separate(type='LOOSE')
         bpy.ops.object.mode_set(mode='OBJECT')
-    parts=list(bpy.context.selected_objects)
+    parts=[o for o in col.objects if o.type=='MESH']
     if not parts: parts=[obj]
     for part in parts:
         if part.type!='MESH': continue
