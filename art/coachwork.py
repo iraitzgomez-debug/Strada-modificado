@@ -3325,16 +3325,13 @@ def importF40Stl():
         dims=[hi[k]-lo[k] for k in range(3)]
         mid=[(lo[k]+hi[k])*.5 for k in range(3)]
         dx,dy,dz=dims; mx,my,mz=mid
-        # Keep the original STL wheel shells instead of layering a second,
-        # procedural set over them. The supplied STL has no material data, so
-        # give the wheel islands a tyre-dark finish to remove the red body paint.
-        # These remain part of the body packet and therefore do not rotate.
+        # Keep the original STL wheel shells; avoid overlapping procedural wheels.
+        # Assign the outer annulus to rubber and the inner wheel area to metallic alloy.
+        # These shells remain part of the body packet and therefore do not rotate.
         wheel_zone=abs(mx)>.57 and .72<abs(my)<1.62 and -.12<mz<.48
         wheel_shape=dx<.43 and .43<dy<.91 and .43<dz<.91
-        if wheel_zone and wheel_shape:
-            mat=TIRE
-        else:
-            mat=PAINT
+        is_wheel=wheel_zone and wheel_shape
+        mat=TIRE if is_wheel else PAINT
         # Separate canopy/window islands are usually narrow, elevated shells.
         if (mz>.53 and hi[2]>.59 and dx<1.25 and dy<1.75 and
                 abs(mx)<.68 and -.95<my<.95):
@@ -3344,7 +3341,16 @@ def importF40Stl():
             mat=CARBON
         part.data.materials.clear()
         part.data.materials.append(mats[mat])
-        for poly in part.data.polygons: poly.use_smooth=True
+        if is_wheel:
+            part.data.materials.append(mats[ALLOY])
+            for poly in part.data.polygons:
+                centre=poly.center
+                radius=((centre.y-my)**2+(centre.z-mz)**2)**.5
+                # Preserve a dark rubber ring while exposing silver spokes/rim.
+                poly.material_index=1 if radius<.285 else 0
+                poly.use_smooth=True
+        else:
+            for poly in part.data.polygons: poly.use_smooth=True
     print('Ferrari F40 STL imported:',count,'triangles',len(verts),'vertices',flush=True)
 
 def f40Coachwork():
