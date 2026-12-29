@@ -3302,17 +3302,35 @@ def importF40Stl():
     mesh_data.from_pydata(verts,[],faces);mesh_data.update()
     obj=bpy.data.objects.new('Ferrari F40 · Imported STL',mesh_data)
     col.objects.link(obj)
+    # The STL is one connected mesh, so loose-part separation alone cannot
+    # isolate the wheels. Classify side-facing wheel polygons before splitting.
     mesh_data.materials.append(mats[PAINT])
-    # STL has no material slots. Separate disconnected shells where possible,
-    # allowing tyres, glazing and trim to receive useful finishes independently.
+    mesh_data.materials.append(mats[TIRE])
+    mesh_data.materials.append(mats[ALLOY])
+    for poly in mesh_data.polygons:
+        p=poly.center
+        # Wheel hubs sit near y= +/-1.1 m and z=0.20 m on both sides.
+        radial=min(((p.y-sy*1.10)**2+(p.z-.20)**2)**.5 for sy in (-1,1))
+        if abs(p.normal.x)>.62 and .18<radial<.46 and abs(p.x)>.57:
+            # Outer ring is rubber; inner wheel face is silver alloy.
+            poly.material_index=2 if radial<.285 else 1
+        else:
+            poly.material_index=0
     bpy.ops.object.select_all(action='DESELECT')
     obj.select_set(True);bpy.context.view_layer.objects.active=obj
-    # Vertices were already deduplicated while parsing the STL, so no
-    # merge-by-distance operator is needed (it is unavailable in Blender 4.0).
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.mesh.separate(type='LOOSE')
+    bpy.ops.mesh.separate(type='MATERIAL')
     bpy.ops.object.mode_set(mode='OBJECT')
+    # Split the resulting material groups into loose islands where possible.
+    for source in list(bpy.context.selected_objects):
+        if source.type!='MESH': continue
+        bpy.ops.object.select_all(action='DESELECT')
+        source.select_set(True);bpy.context.view_layer.objects.active=source
+        bpy.ops.object.mode_set(mode='EDIT')
+        bpy.ops.mesh.select_all(action='SELECT')
+        bpy.ops.mesh.separate(type='LOOSE')
+        bpy.ops.object.mode_set(mode='OBJECT')
     parts=list(bpy.context.selected_objects)
     if not parts: parts=[obj]
     for part in parts:
