@@ -1,5 +1,7 @@
 """Build the three Verona sports cars and their traffic variants in Blender.
 
+# CI deployment artifact naming fix is in .github/workflows/build-ferrari-f40.yml.
+
 Model space uses metres, X across, +Y forward and Z up. Blender 5.2 example
     blender -b --factory-startup --threads 2 --python-exit-code 1 --python art/coachwork.py
 
