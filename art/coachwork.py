@@ -70,9 +70,9 @@ def make_materials(i):
     mats=[]
     for mid,(name,rgb,metal,rough) in enumerate(MATS):
         if mid==PAINT:
-            rgb=(rgb,(.49,.045,.009),(.075,.2,.17),(.64,.012,.006))[i]
+            rgb=(rgb,(.49,.045,.009),(.075,.2,.17),(.78,.008,.004))[i]
             if i==3:
-                metal,rough=.24,.23
+                metal,rough=.12,.19
             name=LACQUER[i]+' · '+MODELS[i]
         key=f'{mid:02d} · {name}'
         if key in material_cache:
