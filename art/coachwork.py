@@ -3320,16 +3320,16 @@ def importF40Stl():
         dims=[hi[k]-lo[k] for k in range(3)]
         mid=[(lo[k]+hi[k])*.5 for k in range(3)]
         dx,dy,dz=dims; mx,my,mz=mid
-        # Wheels are moving parts in STRADA; omit STL wheel shells so the
-        # separately animated wheel master remains in control.
+        # Keep the original STL wheel shells instead of layering a second,
+        # procedural set over them. The supplied STL has no material data, so
+        # give the wheel islands a tyre-dark finish to remove the red body paint.
+        # These remain part of the body packet and therefore do not rotate.
         wheel_zone=abs(mx)>.57 and .72<abs(my)<1.62 and -.12<mz<.48
         wheel_shape=dx<.43 and .43<dy<.91 and .43<dz<.91
         if wheel_zone and wheel_shape:
-            data=part.data
-            bpy.data.objects.remove(part,do_unlink=True)
-            if data.users==0:bpy.data.meshes.remove(data)
-            continue
-        mat=PAINT
+            mat=TIRE
+        else:
+            mat=PAINT
         # Separate canopy/window islands are usually narrow, elevated shells.
         if (mz>.53 and hi[2]>.59 and dx<1.25 and dy<1.75 and
                 abs(mx)<.68 and -.95<my<.95):
@@ -3592,8 +3592,9 @@ def build(i,low):
         root=collection(title+(' LOD' if low else ''),scene.collection)
         col=body=collection('Body',root)
         importF40Stl()
+        # Use the STL's original wheel geometry; don't create overlapping
+        # procedural wheels. Keep an empty master collection for STR1 packet layout.
         col=wheels=collection('Wheel master',root)
-        f40Wheels()
     else:
         chassis(i)
         mats=make_materials(i)
