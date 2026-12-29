@@ -3103,6 +3103,11 @@ def packet(group):
         indices=np.empty(len(m.loop_triangles)*3,np.int32);m.loop_triangles.foreach_get('loops',indices)
         vertex=np.concatenate([pos.reshape(-1,3)[vi],nos.reshape(-1,3),np.full((len(vi),1),mats.index(ob.data.materials[0]),np.float32)],axis=1)
         av.append(vertex);ai.append(indices+offset);offset+=len(vi)
+    # Empty collections are valid in STR1 (the F40 now uses its STL
+    # wheel shells in the body packet, so its procedural wheel master is empty).
+    if not av:
+        print(group.name,'0 verts 0 triangles',flush=True)
+        return struct.pack('<II',0,0)
     v,inv=np.unique(np.round(np.vstack(av),6),axis=0,return_inverse=True)
     indices=inv.ravel()[np.concatenate(ai)].astype('<u4')
     # Blender mesh space to right handed Y-up, +Z behind the vehicle
