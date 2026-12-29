@@ -3311,7 +3311,7 @@ def importF40Stl():
         p=poly.center
         # Wheel hubs sit near y= +/-1.1 m and z=0.20 m on both sides.
         radial=min(((p.y-sy*1.10)**2+(p.z-.20)**2)**.5 for sy in (-1,1))
-        if abs(p.normal.x)>.62 and .18<radial<.46 and abs(p.x)>.57:
+        if abs(poly.normal.x)>.62 and .18<radial<.46 and abs(p.x)>.57:
             # Outer ring is rubber; inner wheel face is silver alloy.
             poly.material_index=2 if radial<.285 else 1
         else:
