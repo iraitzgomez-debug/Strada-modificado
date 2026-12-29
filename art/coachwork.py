@@ -3346,9 +3346,19 @@ def importF40Stl():
             for poly in part.data.polygons:
                 centre=poly.center
                 radius=((centre.y-my)**2+(centre.z-mz)**2)**.5
-                # Preserve a dark rubber ring while exposing silver spokes/rim.
+                # STR1 packets store one material per object, so the two
+                # finishes must become separate objects before export.
                 poly.material_index=1 if radius<.285 else 0
                 poly.use_smooth=True
+            bpy.ops.object.select_all(action='DESELECT')
+            part.select_set(True)
+            bpy.context.view_layer.objects.active=part
+            bpy.ops.object.mode_set(mode='EDIT')
+            bpy.ops.mesh.select_all(action='SELECT')
+            bpy.ops.mesh.separate(type='MATERIAL')
+            bpy.ops.object.mode_set(mode='OBJECT')
+            # Blender may keep the original object for either material; each
+            # resulting object now has a single exportable material slot.
         else:
             for poly in part.data.polygons: poly.use_smooth=True
     print('Ferrari F40 STL imported:',count,'triangles',len(verts),'vertices',flush=True)
